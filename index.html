@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyx — a glass-themed macOS browser</title>
+<meta name="description" content="Nyx is a hobby macOS web browser built on Chromium and Brave, with a glass interface and Claude built in.">
+<style>
+  :root { --bg:#0b0b12; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); --text:#ececf3; --muted:#a3a3b5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:radial-gradient(1200px 600px at 20% -10%,#2a1f5c 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#123a4a 0%,transparent 55%),var(--bg); color:var(--text); line-height:1.6; }
+  main { max-width:960px; margin:0 auto; padding:72px 24px 48px; }
+  .tag { display:inline-block; padding:4px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:13px; }
+  h1 { font-size:clamp(40px,7vw,72px); line-height:1.05; margin:18px 0 12px; letter-spacing:-.02em; }
+  h1 span { background:linear-gradient(90deg,#b9adff,#7fd6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:20px; color:var(--muted); max-width:640px; }
+  h2 { margin:56px 0 16px; font-size:26px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; backdrop-filter:blur(18px); }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  code { background:rgba(255,255,255,.08); padding:2px 6px; border-radius:6px; font-size:14px; }
+  ol { color:var(--muted); }
+  ol li { margin:6px 0; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  a { color:#b9adff; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Hobby project · macOS · Apple Silicon</span>
+  <h1><span>Nyx</span> browser</h1>
+  <p class="lead">Nyx is a personal macOS web browser built on Chromium and Brave. It has a dark glass interface inspired by Opera GX, and it lets Claude use the browser through a set of built-in tools.</p>
+
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Glass interface</h3><p>A full-height glass sidebar, a compact header and a wallpaper-tinted frame that also works in full screen.</p></div>
+    <div class="card"><h3>Claude built in</h3><p>44 browser tools for Claude over a local MCP bridge: reading pages, filling forms, screenshots, recordings and tab control. Destructive actions always ask first.</p></div>
+    <div class="card"><h3>Video pop-out</h3><p>A small pop-out button on every video, with a picture-in-picture window that stays above full-screen apps, plus a sharpening filter.</p></div>
+    <div class="card"><h3>Easy Files</h3><p>When a site asks for a file, Nyx offers your clipboard and recent downloads first, with "Show all files" as a fallback.</p></div>
+    <div class="card"><h3>Self-updating</h3><p>A small updater checks for new builds, waits until the browser is closed, then swaps the app and shows the update in the menu.</p></div>
+    <div class="card"><h3>Editions</h3><p>The same source builds different editions for family and friends, each with its own set of panels.</p></div>
+  </div>
+
+  <h2>How it's built</h2>
+  <ol>
+    <li>Brave's Chromium source is checked out, then Nyx's patch series (<code>patches/brave-*</code> and <code>patches/chromium-*</code>) is applied on top.</li>
+    <li>The browser is compiled for <code>arm64</code> with GN and Ninja.</li>
+    <li>A bundled extension and a small native helper written in C add the Claude tools, Easy Files and the video pop-out.</li>
+    <li>Puppeteer tests drive a test copy of the browser to check each tool before a release.</li>
+  </ol>
+
+  <footer>Nyx is a non-commercial hobby project by <a href="https://github.com/cocomeloon">cocomeloon</a>. It is not affiliated with Brave, Google or Anthropic.</footer>
+</main>
+</body>
+</html>
